@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal — YouTube</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="youtube">
+
+  <div class="shell-page">
+
+    <header class="page-header">
+      <h1 class="page-header-title">YouTube</h1>
+      <button id="back-btn" class="btn btn-ghost">← Back</button>
+    </header>
+
+    <div class="divider"></div>
+
+    <div class="yt-layout">
+
+      <!-- URL input + load button -->
+      <div class="yt-input-row">
+        <input
+          id="yt-url"
+          type="text"
+          class="input"
+          placeholder="Paste a YouTube URL or video ID…"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="yt-load" class="btn btn-primary">Load Video</button>
+      </div>
+
+      <!-- Error / info messages -->
+      <div id="yt-error" class="msg msg-error" role="alert"></div>
+      <div id="yt-info"  class="msg msg-info"  role="status"></div>
+
+      <!-- Player -->
+      <div class="yt-player-shell">
+
+        <div id="yt-placeholder" class="yt-placeholder">
+          <div class="yt-placeholder-icon" aria-hidden="true">▶</div>
+          <div class="yt-placeholder-title">No video loaded</div>
+          <div class="yt-placeholder-hint">Paste a URL above and press Load Video</div>
+        </div>
+
+        <!--
+          src is intentionally "about:blank" — the player is silent until
+          the user presses Load Video. script.js writes the embed URL on demand.
+
+          WHY youtube-nocookie.com embed?
+          The standard youtube.com/embed URL often fails with "Error 153 –
+          player configuration error" when embedded on unknown origins.
+          youtube-nocookie.com is YouTube's privacy-enhanced domain which
+          is far more permissive about where it can be embedded.
+
+          Note: if a video owner has explicitly disabled embedding, even
+          youtube-nocookie.com cannot override that restriction — you will
+          see an in-player error for those specific videos.
+        -->
+        <iframe
+          id="yt-iframe"
+          class="yt-iframe"
+          src="about:blank"
+          title="YouTube video player"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+
+      </div>
+
+      <!-- Accepted URL format hints -->
+      <p class="yt-hints">
+        Accepted formats: &nbsp;
+        <strong>youtube.com/watch?v=…</strong> ·
+        <strong>youtu.be/…</strong> ·
+        <strong>youtube.com/shorts/…</strong> ·
+        <strong>youtube.com/live/…</strong> ·
+        <strong>11-char video ID</strong>
+      </p>
+
+    </div><!-- /.yt-layout -->
+
+  </div><!-- /.shell-page -->
+
+  <script src="script.js"></script>
+</body>
+</html>
